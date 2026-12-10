@@ -67,7 +67,50 @@ export const strings = {
     tagline: 'Mais um site de extrema utilidade pública',
     madeWith: 'Feito com ❤️ e ☕️ por',
     report: 'Denunciar uma nota',
-    reportSubject: 'Denúncia de nota',
+  },
+  report: {
+    title: 'Denunciar uma nota',
+    description:
+      'Conteúdo ilegal, dados pessoais de alguém, golpe ou spam? Conta o que está errado e eu tiro do ar.',
+    noteLabel: 'Nota',
+    notePlaceholder: 'notas.lauraesteves.com/nome-da-nota',
+    noteHint: 'Cole o endereço da nota.',
+    noteInvalid: 'Esse endereço não é de uma nota daqui.',
+    nameLabel: 'Seu nome',
+    emailLabel: 'Seu email',
+    reasonLabel: 'Motivo',
+    reasonPlaceholder: 'O que tem de errado nessa nota?',
+    submit: 'Enviar denúncia',
+    sending: 'Enviando…',
+    cancel: 'Cancelar',
+    close: 'Fechar',
+    successTitle: 'Denúncia enviada',
+    successDesc: 'Obrigada! Vou olhar a nota o quanto antes.',
+    another: 'Denunciar outra',
+    retry: 'Tentar de novo',
+    back: 'Voltar ao formulário',
+    errors: {
+      generic: {
+        title: 'Não deu para enviar',
+        desc: 'Algo falhou do nosso lado. Tente de novo daqui a pouco.',
+      },
+      rate: {
+        title: 'Muitas mensagens',
+        desc: 'Você mandou várias mensagens seguidas. Espere um pouco antes de tentar de novo.',
+      },
+      busy: {
+        title: 'Caixa cheia por hoje',
+        desc: 'O formulário chegou ao limite do dia. Tente de novo amanhã.',
+      },
+      offline: {
+        title: 'Sem conexão',
+        desc: 'Parece que a internet caiu. Confira a conexão e tente de novo.',
+      },
+      invalid: {
+        title: 'Algum campo está errado',
+        desc: 'Confira o email e os outros campos e envie de novo.',
+      },
+    },
   },
   githubCorner: 'Ver o código no GitHub',
 } as const;
