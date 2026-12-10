@@ -133,7 +133,7 @@ Resources:
               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
               font-src 'self' https://fonts.gstatic.com;
               img-src 'self' data:;
-              connect-src 'self' https://${ApiDomainName} wss://${WebSocketDomainName};
+              connect-src 'self' https://${ApiDomainName} wss://${WebSocketDomainName} https://api.lauraesteves.com;
               base-uri 'self';
               form-action 'self';
               frame-ancestors 'none';
