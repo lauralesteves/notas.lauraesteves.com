@@ -1,11 +1,17 @@
+import { useRef } from 'react';
 import { LAURA_URL } from '../../config';
-import { reportHref } from '../../lib/report';
 import { strings as t } from '../../strings';
+import {
+  ReportDialog,
+  type ReportDialogHandle,
+} from '../ReportDialog/ReportDialog';
 
 const currentYear = new Date().getFullYear();
 
-/** Same footer as tao.lauraesteves.com (fixed at the bottom), plus the report link on a third line. */
+/** Same footer as tao.lauraesteves.com (fixed at the bottom), plus the report button on a third line. */
 export function Footer() {
+  const report = useRef<ReportDialogHandle>(null);
+
   return (
     <footer className="fixed right-0 bottom-0 left-0 z-50 bg-bg/85 py-3 text-center text-sm text-white backdrop-blur-sm">
       <p className="font-bold uppercase">{t.footer.tagline}</p>
@@ -21,13 +27,15 @@ export function Footer() {
         </a>
       </p>
       <p>
-        <a
-          href={reportHref(t.footer.reportSubject)}
-          className="link text-muted"
+        <button
+          type="button"
+          onClick={() => report.current?.open()}
+          className="link cursor-pointer text-muted"
         >
           {t.footer.report}
-        </a>
+        </button>
       </p>
+      <ReportDialog ref={report} />
     </footer>
   );
 }
