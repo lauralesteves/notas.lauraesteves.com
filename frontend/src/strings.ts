@@ -66,6 +66,7 @@ export const strings = {
     name: 'Laura Esteves',
     tagline: 'Mais um site de extrema utilidade pública',
     madeWith: 'Feito com ❤️ e ☕️ por',
+    at: 'na',
     report: 'Denunciar uma nota',
   },
   report: {
