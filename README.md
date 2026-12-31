@@ -413,13 +413,17 @@ Toda segunda às 9h (BRT), o EventBridge dispara `notas-weekly-report`. Ela cons
 
 | Camada | Proteção |
 |-|-|
-| CloudFront | HSTS, CSP restrita (`connect-src` só para `api.notas` e `ws.notas`), `X-Frame-Options: DENY`, `Permissions-Policy`, TLS 1.2+ |
+| CloudFront | HSTS, CSP restrita (`connect-src` só para `api.notas`, `ws.notas`, a API de contato e o Umami), `X-Frame-Options: DENY`, `Permissions-Policy`, TLS 1.2+ |
 | S3 | Bucket privado, acesso só pelo CloudFront via OAC, criptografia AES-256 |
 | API Gateway | Throttling de 20 req/s (rajada de 40) no HTTP e no WebSocket, CORS só para o domínio e `localhost:5173` |
 | Lambda | IAM mínimo por função (leitura não escreve; só quem salva ou gerencia conexões pode postar em `@connections`) |
 | Domínio | Corpo até 100 KB, caminho validado no backend, 50 conexões por nota, notas expiram em 15 dias |
 
 Não há autenticação, por design: a URL é o segredo. Daí o aviso de não guardar senhas.
+
+### Estatísticas
+
+O site conta visitas com um [Umami](https://umami.is) próprio (`a.lauraesteves.com`), sem cookies. O caminho da nota aberta entra nas estatísticas; o conteúdo, não. Só conta no domínio de produção e respeita o Do Not Track.
 
 ## Estrutura
 
