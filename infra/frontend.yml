@@ -129,11 +129,11 @@ Resources:
             Override: true
             ContentSecurityPolicy: !Sub >-
               default-src 'self';
-              script-src 'self';
+              script-src 'self' https://a.lauraesteves.com;
               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
               font-src 'self' https://fonts.gstatic.com;
               img-src 'self' data:;
-              connect-src 'self' https://${ApiDomainName} wss://${WebSocketDomainName} https://api.lauraesteves.com;
+              connect-src 'self' https://${ApiDomainName} wss://${WebSocketDomainName} https://api.lauraesteves.com https://a.lauraesteves.com;
               base-uri 'self';
               form-action 'self';
               frame-ancestors 'none';
